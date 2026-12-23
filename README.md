@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+<DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Secret Santa 2026 | Elkjop BASIS Team</title>
 
 <style>
@@ -14,7 +15,12 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: radial-gradient(circle at top, #21664d, #092e2a 55%, #071820);
+  background: radial-gradient(
+    circle at top,
+    #21664d,
+    #092e2a 55%,
+    #071820
+  );
   color: white;
   display: flex;
   align-items: center;
@@ -118,7 +124,11 @@ button {
   margin-top: 15px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(120deg, #ed4352, #a5162d);
+  background: linear-gradient(
+    120deg,
+    #ed4352,
+    #a5162d
+  );
   color: white;
   font-size: 17px;
   font-weight: bold;
@@ -188,7 +198,9 @@ button:disabled {
 }
 
 @keyframes float {
-  50% { transform: translateY(-12px); }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 @keyframes shake {
@@ -199,17 +211,32 @@ button:disabled {
 }
 
 @keyframes openGift {
-  50% { transform: scale(1.4) rotate(15deg); }
-  100% { transform: scale(0); opacity: 0; }
+  50% {
+    transform: scale(1.4) rotate(15deg);
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: scale(0.7); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh); }
+  to {
+    transform: translateY(110vh);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -224,23 +251,35 @@ button:disabled {
 
 <div class="card">
 
-  <div class="lights">🔴🟡🟢🔴🟡🟢</div>
+  <div class="lights">
+    🔴🟡🟢🔴🟡🟢
+  </div>
 
   <div class="santa">🎅</div>
 
   <h1>Secret Santa 2026</h1>
 
   <div class="welcome">
-    <h2>🎄 Welcome to the Secret Santa Elkjop BASIS Team! 🎄</h2>
+
+    <h2>
+      🎄 Welcome to the Secret Santa
+      Elkjop BASIS Team! 🎄
+    </h2>
 
     <p>
       Wishing everyone a very
-      <strong>Merry Christmas in advance!</strong> ❤️
+      <strong>Merry Christmas in advance!</strong>
+      ❤️
     </p>
 
     <p>
-      Thank you all for joining our Secret Santa celebration.
-      Let's spread happiness, share surprises, and make
+      Thank you all for joining our
+      Secret Santa celebration.
+    </p>
+
+    <p>
+      Let's spread happiness,
+      share surprises, and make
       this Christmas memorable!
     </p>
 
@@ -248,11 +287,13 @@ button:disabled {
       🎁 A little gift, a little mystery,
       and lots of Christmas magic!
     </p>
+
   </div>
 
   <h2>⏳ Countdown to Christmas</h2>
 
   <div class="countdown">
+
     <div class="time-box">
       <span id="days">00</span>
       <small>Days</small>
@@ -272,17 +313,29 @@ button:disabled {
       <span id="seconds">00</span>
       <small>Seconds</small>
     </div>
+
   </div>
 
-  <p id="countdownMessage">🎅 Santa is on the way!</p>
+  <p id="countdownMessage">
+    🎅 Santa is on the way!
+  </p>
+
+  <!-- LOGIN -->
 
   <section id="login">
-    <h2>🎁 Let the Secret Santa Fun Begin!</h2>
 
-    <p>Select your name and enter your PIN.</p>
+    <h2>
+      🎁 Let the Secret Santa Fun Begin!
+    </h2>
+
+    <p>
+      Select your name and enter your PIN.
+    </p>
 
     <select id="name">
-      <option value="">🎄 Select Your Name</option>
+      <option value="">
+        🎄 Select Your Name
+      </option>
     </select>
 
     <input
@@ -294,20 +347,38 @@ button:disabled {
       autocomplete="off"
     >
 
-    <button type="button" id="loginButton">
+    <button
+      type="button"
+      id="loginButton"
+    >
       🎁 Enter Santa's Workshop
     </button>
 
-    <p class="error" id="error" role="alert"></p>
+    <p
+      class="error"
+      id="error"
+      role="alert"
+    ></p>
+
   </section>
 
-  <section id="giftScreen" class="hidden">
+  <!-- GIFT REVEAL -->
+
+  <section
+    id="giftScreen"
+    class="hidden"
+  >
+
     <h2 id="personalWelcome"></h2>
 
     <p>
-      Santa has prepared a special mystery gift for you!
-      <br>
-      Tap the gift box to discover your person.
+      Santa has prepared a special
+      mystery gift for you!
+    </p>
+
+    <p>
+      Tap the gift box to discover
+      your person.
     </p>
 
     <button
@@ -315,294 +386,515 @@ button:disabled {
       class="gift"
       id="gift"
       aria-label="Open mystery gift"
-    >🎁</button>
+    >
+      🎁
+    </button>
 
     <p>✨ Tap to reveal ✨</p>
+
   </section>
 
-  <section id="resultScreen" class="hidden">
+  <!-- RESULT -->
+
+  <section
+    id="resultScreen"
+    class="hidden"
+  >
+
     <div class="result">
+
       <h2>🎉 Ho Ho Ho! 🎉</h2>
 
-      <p>You are the Secret Santa for:</p>
+      <p>
+        You are the Secret Santa for:
+      </p>
 
-      <div class="recipient" id="recipient"></div>
+      <div
+        class="recipient"
+        id="recipient"
+      ></div>
 
-      <p>🎁 Make their Christmas magical!</p>
+      <p>
+        🎁 Make their Christmas magical!
+      </p>
 
       <p>
         🤫 Keep it a secret!
         <br>
-        Your kindness is the real gift. ❤️
+        Your kindness is the real gift.
+        ❤️
       </p>
+
     </div>
 
-    <button type="button" id="finish">
+    <button
+      type="button"
+      id="finish"
+    >
       🔒 Finish & Hide My Result
     </button>
+
   </section>
 
   <p class="note">
-    🎄 Made with ❤️ for the Elkjop BASIS Team.
+    🎄 Made with ❤️ for the
+    Elkjop BASIS Team.
     <br>
-    Local demo only. Assignments are not synchronized across devices.
+    Wishing everyone a magical Christmas!
   </p>
 
 </div>
 
 <script>
+
+/*
+  ELKJOP BASIS TEAM
+  SECRET SANTA 2026
+
+  Fixed assignments ensure everyone
+  sees the same recipient across devices.
+
+  This is a public client-side application.
+  Source code is visible to visitors.
+*/
+
 const members = [
-  { name: "Gulhane, Shrikal", pin: "583921" },
-  { name: "Karmakar, Gobindo", pin: "746208" },
-  { name: "Gosala, Anitha", pin: "291835" },
-  { name: "Sudhir Khubalkar, Pooja", pin: "864172" },
-  { name: "Jaiswal, Neeraj", pin: "375906" },
-  { name: "Kummetha, Mohammad Rafi", pin: "928461" },
-  { name: "Nalluri, Aishwarya", pin: "617384" },
-  { name: "Thakur, Aditya", pin: "452819" },
-  { name: "Kumar, Vikas", pin: "839275" }
-];
 
-const STORAGE_KEY = "elkjopSecretSanta2026DemoDraw";
+  {
+    name: "Gulhane, Shrikal",
+    pin: "583921"
+  },
 
-let currentUser = "";
-let assignments = {};
+  {
+    name: "Karmakar, Gobindo",
+    pin: "746208"
+  },
 
-const $ = id => document.getElementById(id);
+  {
+    name: "Gosala, Anitha",
+    pin: "291835"
+  },
 
-members.forEach(member => {
-  const option = document.createElement("option");
-  option.value = member.name;
-  option.textContent = member.name;
-  $("name").appendChild(option);
-});
+  {
+    name: "Sudhir Khubalkar, Pooja",
+    pin: "864172"
+  },
 
-function randomInt(max) {
-  const values = new Uint32Array(1);
-  const range = 4294967296;
-  const limit = range - (range % max);
+  {
+    name: "Jaiswal, Neeraj",
+    pin: "375906"
+  },
 
-  do {
-    crypto.getRandomValues(values);
-  } while (values[0] >= limit);
+  {
+    name: "Kummetha, Mohammad Rafi",
+    pin: "928461"
+  },
 
-  return values[0] % max;
-}
+  {
+    name: "Nalluri, Aishwarya",
+    pin: "617384"
+  },
 
-function shuffle(items) {
-  const result = [...items];
+  {
+    name: "Thakur, Aditya",
+    pin: "452819"
+  },
 
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = randomInt(i + 1);
-    [result[i], result[j]] = [result[j], result[i]];
+  {
+    name: "Kumar, Vikas",
+    pin: "839275"
   }
 
-  return result;
-}
+];
 
-function createDraw() {
-  const names = members.map(member => member.name);
-  let shuffled;
+/*
+  FIXED SECRET SANTA ASSIGNMENTS
 
-  do {
-    shuffled = shuffle(names);
-  } while (
-    shuffled.some((name, index) => name === names[index])
-  );
+  Shrikal buys for Rafi.
 
-  const draw = {};
+  Everyone receives exactly one gift.
+  Nobody buys for themselves.
 
-  names.forEach((name, index) => {
-    draw[name] = shuffled[index];
-  });
+  Do not change assignments after
+  sharing them with participants.
+*/
 
-  return draw;
-}
+const assignments = {
 
-function validDraw(draw) {
-  if (!draw || typeof draw !== "object") return false;
+  "Gulhane, Shrikal":
+    "Kummetha, Mohammad Rafi",
 
-  const names = members.map(member => member.name);
-  const recipients = names.map(name => draw[name]);
+  "Karmakar, Gobindo":
+    "Gosala, Anitha",
+
+  "Gosala, Anitha":
+    "Kumar, Vikas",
+
+  "Sudhir Khubalkar, Pooja":
+    "Jaiswal, Neeraj",
+
+  "Jaiswal, Neeraj":
+    "Gulhane, Shrikal",
+
+  "Kummetha, Mohammad Rafi":
+    "Sudhir Khubalkar, Pooja",
+
+  "Nalluri, Aishwarya":
+    "Thakur, Aditya",
+
+  "Thakur, Aditya":
+    "Karmakar, Gobindo",
+
+  "Kumar, Vikas":
+    "Nalluri, Aishwarya"
+
+};
+
+let currentUser = "";
+
+const $ = id =>
+  document.getElementById(id);
+
+/* Populate participants */
+
+members.forEach(member => {
+
+  const option =
+    document.createElement("option");
+
+  option.value = member.name;
+  option.textContent = member.name;
+
+  $("name").appendChild(option);
+
+});
+
+/* Validate assignments */
+
+function validateAssignments() {
+
+  const names =
+    members.map(member => member.name);
+
+  const recipients =
+    names.map(name => assignments[name]);
 
   return (
-    Object.keys(draw).length === names.length &&
+    Object.keys(assignments).length === names.length &&
     names.every(name =>
-      typeof draw[name] === "string" &&
-      draw[name] !== name &&
-      names.includes(draw[name])
+      assignments[name] !== name &&
+      names.includes(assignments[name])
     ) &&
     new Set(recipients).size === names.length
   );
+
 }
 
-function getDraw() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+if (!validateAssignments()) {
 
-    if (saved) {
-      const parsed = JSON.parse(saved);
+  $("error").textContent =
+    "Secret Santa assignments are not configured correctly.";
 
-      if (validDraw(parsed)) {
-        return parsed;
-      }
-    }
-  } catch (error) {
-    console.warn("Could not load saved draw.");
-  }
+  $("loginButton").disabled = true;
 
-  const draw = createDraw();
-
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(draw));
-  } catch (error) {
-    console.warn("Could not save draw.");
-  }
-
-  return draw;
 }
 
-assignments = getDraw();
+/* Screen navigation */
 
 function showScreen(id) {
-  ["login", "giftScreen", "resultScreen"].forEach(screen => {
-    $(screen).classList.toggle("hidden", screen !== id);
+
+  [
+    "login",
+    "giftScreen",
+    "resultScreen"
+  ].forEach(screen => {
+
+    $(screen).classList.toggle(
+      "hidden",
+      screen !== id
+    );
+
   });
+
 }
 
-$("loginButton").addEventListener("click", () => {
-  const name = $("name").value;
-  const pin = $("pin").value.trim();
+/* PIN verification */
 
-  $("error").textContent = "";
+$("loginButton").addEventListener(
+  "click",
+  () => {
 
-  const member = members.find(member => member.name === name);
+    const name = $("name").value;
 
-  if (!member) {
-    $("error").textContent = "Please select your name.";
-    return;
+    const pin =
+      $("pin").value.trim();
+
+    $("error").textContent = "";
+
+    const member = members.find(
+      member => member.name === name
+    );
+
+    if (!member) {
+
+      $("error").textContent =
+        "Please select your name.";
+
+      return;
+
+    }
+
+    if (pin !== member.pin) {
+
+      $("error").textContent =
+        "Incorrect PIN. Please try again.";
+
+      return;
+
+    }
+
+    currentUser = name;
+
+    $("pin").value = "";
+
+    $("personalWelcome").textContent =
+      "Welcome, " +
+      name.split(",").pop().trim() +
+      "! 🎅";
+
+    $("gift").classList.remove(
+      "opening"
+    );
+
+    $("gift").disabled = false;
+
+    showScreen("giftScreen");
+
   }
+);
 
-  if (pin !== member.pin) {
-    $("error").textContent = "Incorrect PIN. Please try again.";
-    return;
+/* Gift reveal */
+
+$("gift").addEventListener(
+  "click",
+  () => {
+
+    if (
+      !currentUser ||
+      $("gift").disabled
+    ) {
+      return;
+    }
+
+    $("gift").disabled = true;
+
+    $("gift").classList.add(
+      "opening"
+    );
+
+    setTimeout(() => {
+
+      $("recipient").textContent =
+        assignments[currentUser];
+
+      showScreen("resultScreen");
+
+      celebrate();
+
+    }, 1100);
+
   }
+);
 
-  currentUser = name;
-  $("pin").value = "";
+/* Finish */
 
-  $("personalWelcome").textContent =
-    "Welcome, " + name.split(",").pop().trim() + "! 🎅";
+$("finish").addEventListener(
+  "click",
+  () => {
 
-  $("gift").classList.remove("opening");
-  $("gift").disabled = false;
+    currentUser = "";
 
-  showScreen("giftScreen");
-});
+    $("name").value = "";
+    $("pin").value = "";
 
-$("gift").addEventListener("click", () => {
-  if (!currentUser || $("gift").disabled) return;
+    $("recipient").textContent = "";
+    $("error").textContent = "";
 
-  $("gift").disabled = true;
-  $("gift").classList.add("opening");
+    showScreen("login");
 
-  setTimeout(() => {
-    $("recipient").textContent = assignments[currentUser];
-    showScreen("resultScreen");
-    celebrate();
-  }, 1100);
-});
+  }
+);
 
-$("finish").addEventListener("click", () => {
-  currentUser = "";
-  $("name").value = "";
-  $("pin").value = "";
-  $("recipient").textContent = "";
-  $("error").textContent = "";
+/* Christmas countdown in IST */
 
-  showScreen("login");
-});
-
-/* Countdown to Christmas 2026, India time */
 function updateCountdown() {
-  const christmas = new Date("2026-12-25T00:00:00+05:30");
+
+  const christmas =
+    new Date(
+      "2026-12-25T00:00:00+05:30"
+    );
+
   const now = new Date();
-  const difference = christmas - now;
+
+  const difference =
+    christmas - now;
 
   if (difference <= 0) {
-    ["days", "hours", "minutes", "seconds"].forEach(id => {
+
+    [
+      "days",
+      "hours",
+      "minutes",
+      "seconds"
+    ].forEach(id => {
+
       $(id).textContent = "00";
+
     });
 
     $("countdownMessage").textContent =
       "🎄 Merry Christmas, Elkjop BASIS Team! 🎅❤️";
 
     return;
+
   }
 
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference / 3600000) % 24);
-  const minutes = Math.floor((difference / 60000) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+  const days =
+    Math.floor(difference / 86400000);
 
-  $("days").textContent = String(days).padStart(2, "0");
-  $("hours").textContent = String(hours).padStart(2, "0");
-  $("minutes").textContent = String(minutes).padStart(2, "0");
-  $("seconds").textContent = String(seconds).padStart(2, "0");
+  const hours =
+    Math.floor(
+      (difference / 3600000) % 24
+    );
+
+  const minutes =
+    Math.floor(
+      (difference / 60000) % 60
+    );
+
+  const seconds =
+    Math.floor(
+      (difference / 1000) % 60
+    );
+
+  $("days").textContent =
+    String(days).padStart(2, "0");
+
+  $("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  $("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  $("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
 }
 
 updateCountdown();
-setInterval(updateCountdown, 1000);
 
-/* Falling snow */
+setInterval(
+  updateCountdown,
+  1000
+);
+
+/* Snowfall */
+
 function snowfall() {
+
   for (let i = 0; i < 45; i++) {
-    const snow = document.createElement("span");
+
+    const snow =
+      document.createElement("span");
 
     snow.className = "snow";
+
     snow.textContent = "❄";
 
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.fontSize = (8 + Math.random() * 15) + "px";
-    snow.style.opacity = 0.3 + Math.random() * 0.7;
+    snow.style.left =
+      Math.random() * 100 + "%";
+
+    snow.style.fontSize =
+      (8 + Math.random() * 15) + "px";
+
+    snow.style.opacity =
+      0.3 + Math.random() * 0.7;
+
     snow.style.animationDuration =
       (5 + Math.random() * 10) + "s";
+
     snow.style.animationDelay =
       (-Math.random() * 15) + "s";
 
     document.body.appendChild(snow);
+
   }
+
 }
 
-/* Christmas celebration */
+/* Celebration effects */
+
 function celebrate() {
-  const emojis = ["🎉", "✨", "🎄", "🎁", "⭐", "❤️"];
+
+  const emojis = [
+    "🎉",
+    "✨",
+    "🎄",
+    "🎁",
+    "⭐",
+    "❤️"
+  ];
 
   for (let i = 0; i < 30; i++) {
-    const item = document.createElement("span");
 
-    item.textContent = emojis[randomInt(emojis.length)];
+    const item =
+      document.createElement("span");
+
+    item.textContent =
+      emojis[
+        Math.floor(
+          Math.random() * emojis.length
+        )
+      ];
+
     item.style.position = "fixed";
-    item.style.left = Math.random() * 100 + "%";
+
+    item.style.left =
+      Math.random() * 100 + "%";
+
     item.style.top = "-30px";
+
     item.style.fontSize = "25px";
+
     item.style.zIndex = "10";
+
     item.style.pointerEvents = "none";
-    item.style.transition = "transform 3s, opacity 3s";
+
+    item.style.transition =
+      "transform 3s, opacity 3s";
 
     document.body.appendChild(item);
 
     requestAnimationFrame(() => {
+
       item.style.transform =
         `translateY(${window.innerHeight + 80}px) rotate(720deg)`;
+
       item.style.opacity = "0";
+
     });
 
-    setTimeout(() => item.remove(), 3200);
+    setTimeout(
+      () => item.remove(),
+      3200
+    );
+
   }
+
 }
 
 snowfall();
+
 </script>
 
 </body>
