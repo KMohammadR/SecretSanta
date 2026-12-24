@@ -1,5 +1,6 @@
 <DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
 <title>Secret Santa 2026 | Elkjop BASIS Team</title>
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -70,7 +72,7 @@ p {
   line-height: 1.6;
 }
 
-/* Improved welcome section */
+/* Welcome section */
 
 .welcome {
   width: 100%;
@@ -102,6 +104,8 @@ p {
   color: #ffdf83;
 }
 
+/* Countdown */
+
 .countdown {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -127,6 +131,8 @@ p {
   font-size: 11px;
   color: #d4e7db;
 }
+
+/* Inputs */
 
 select,
 input {
@@ -171,6 +177,8 @@ button:disabled {
   display: none;
 }
 
+/* Gift animation */
+
 .gift {
   display: inline-block;
   width: auto;
@@ -184,6 +192,8 @@ button:disabled {
 .gift.opening {
   animation: openGift 1s forwards;
 }
+
+/* Result */
 
 .result {
   background: rgba(255,255,255,0.12);
@@ -202,22 +212,26 @@ button:disabled {
 
 .delivery {
   background: rgba(0,0,0,0.25);
-  padding: 16px;
-  margin: 15px 0;
+  padding: 18px;
+  margin: 18px 0;
   border-radius: 14px;
-  text-align: left;
-  overflow-wrap: anywhere;
+  text-align: center;
 }
 
 .delivery h3 {
   color: #ffdf83;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
 }
 
 .delivery p {
-  margin: 8px 0;
-  white-space: pre-wrap;
+  margin: 12px 0;
 }
+
+.delivery strong {
+  color: #ffdf83;
+}
+
+/* Snow */
 
 .snow {
   position: fixed;
@@ -238,8 +252,12 @@ button:disabled {
   margin-top: 25px;
 }
 
+/* Animations */
+
 @keyframes float {
-  50% { transform: translateY(-12px); }
+  50% {
+    transform: translateY(-12px);
+  }
 }
 
 @keyframes shake {
@@ -250,17 +268,32 @@ button:disabled {
 }
 
 @keyframes openGift {
-  50% { transform: scale(1.4) rotate(15deg); }
-  100% { transform: scale(0); opacity: 0; }
+  50% {
+    transform: scale(1.4) rotate(15deg);
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: scale(0.7); }
-  to { opacity: 1; transform: scale(1); }
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh); }
+  to {
+    transform: translateY(110vh);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,6 +301,7 @@ button:disabled {
     animation: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -275,10 +309,15 @@ button:disabled {
 
 <div class="card">
 
-  <div class="lights">🔴🟡🟢🔴🟡🟢</div>
+  <div class="lights">
+    🔴🟡🟢🔴🟡🟢
+  </div>
+
   <div class="santa">🎅</div>
 
   <h1>Secret Santa 2026</h1>
+
+  <!-- Welcome -->
 
   <div class="welcome">
 
@@ -305,9 +344,12 @@ button:disabled {
 
   </div>
 
+  <!-- Countdown -->
+
   <h2>⏳ Countdown to Christmas</h2>
 
   <div class="countdown">
+
     <div class="time-box">
       <span id="days">00</span>
       <small>Days</small>
@@ -327,9 +369,14 @@ button:disabled {
       <span id="seconds">00</span>
       <small>Seconds</small>
     </div>
+
   </div>
 
-  <p id="countdownMessage">🎅 Santa is on the way!</p>
+  <p id="countdownMessage">
+    🎅 Santa is on the way!
+  </p>
+
+  <!-- Login -->
 
   <section id="login">
 
@@ -358,6 +405,8 @@ button:disabled {
 
   </section>
 
+  <!-- Gift -->
+
   <section id="giftScreen" class="hidden">
 
     <h2 id="personalWelcome"></h2>
@@ -373,11 +422,15 @@ button:disabled {
       class="gift"
       id="gift"
       aria-label="Open mystery gift"
-    >🎁</button>
+    >
+      🎁
+    </button>
 
     <p>✨ Tap to reveal ✨</p>
 
   </section>
+
+  <!-- Result -->
 
   <section id="resultScreen" class="hidden">
 
@@ -391,13 +444,25 @@ button:disabled {
 
       <div class="delivery">
 
-        <h3>📍 Delivery Details</h3>
+        <h3>📍 Gift Delivery Information</h3>
 
-        <p id="deliveryAddress"></p>
+        <p>
+          🎄 Congratulations! You've discovered
+          your Secret Santa recipient!
+        </p>
 
-        <h3>📞 Contact Number</h3>
+        <p>
+          To send your surprise gift, please refer to the
+          <strong>
+            Secret Santa Address &amp; Contact Details Excel Sheet
+          </strong>
+          shared internally with our team.
+        </p>
 
-        <p id="contactNumber"></p>
+        <p>
+          🎁 Keep your recipient a secret and make
+          their Christmas special! ❤️
+        </p>
 
       </div>
 
@@ -432,9 +497,12 @@ button:disabled {
   ELKJOP BASIS TEAM
   SECRET SANTA 2026
 
-  Public GitHub Pages version.
+  Single-file GitHub Pages version.
   PINs and assignments are visible in source code.
+  Personal addresses and phone numbers are not included.
 */
+
+/* Nine participants and PINs */
 
 const members = [
   { name: "Gulhane, Shrikal", pin: "583921746" },
@@ -452,7 +520,7 @@ const members = [
   FIXED SECRET SANTA ASSIGNMENTS
 
   Shrikal buys for Rafi.
-  Everyone receives one gift.
+  Everyone receives exactly one gift.
   Nobody buys for themselves.
 */
 
@@ -468,74 +536,27 @@ const assignments = {
   "Kumar, Vikas": "Nalluri, Aishwarya"
 };
 
-/*
-  DELIVERY DETAILS
-
-  Replace the placeholders only if participants
-  have agreed to publish their personal information.
-
-  These values are publicly visible on GitHub Pages.
-*/
-
-const deliveryDetails = {
-  "Gulhane, Shrikal": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Karmakar, Gobindo": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Gosala, Anitha": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Sudhir Khubalkar, Pooja": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Jaiswal, Neeraj": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Kummetha, Mohammad Rafi": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Nalluri, Aishwarya": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Thakur, Aditya": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  },
-
-  "Kumar, Vikas": {
-    address: "ADD_ADDRESS_HERE",
-    phone: "ADD_CONTACT_HERE"
-  }
-};
-
 let currentUser = "";
 
 const $ = id => document.getElementById(id);
 
+/* Populate participant list */
+
 members.forEach(member => {
+
   const option = document.createElement("option");
+
   option.value = member.name;
   option.textContent = member.name;
+
   $("name").appendChild(option);
+
 });
 
+/* Validate assignments */
+
 function validateAssignments() {
+
   const names = members.map(member => member.name);
   const recipients = names.map(name => assignments[name]);
 
@@ -547,158 +568,254 @@ function validateAssignments() {
     ) &&
     new Set(recipients).size === names.length
   );
+
 }
 
 if (!validateAssignments()) {
+
   $("error").textContent =
     "Secret Santa assignments are not configured correctly.";
+
   $("loginButton").disabled = true;
+
 }
+
+/* Screen navigation */
 
 function showScreen(id) {
+
   ["login", "giftScreen", "resultScreen"].forEach(screen => {
-    $(screen).classList.toggle("hidden", screen !== id);
+
+    $(screen).classList.toggle(
+      "hidden",
+      screen !== id
+    );
+
   });
+
 }
 
+/* PIN verification */
+
 $("loginButton").addEventListener("click", () => {
+
   const name = $("name").value;
   const pin = $("pin").value.trim();
 
   $("error").textContent = "";
 
-  const member = members.find(member => member.name === name);
+  const member = members.find(
+    member => member.name === name
+  );
 
   if (!member) {
-    $("error").textContent = "Please select your name.";
+
+    $("error").textContent =
+      "Please select your name.";
+
     return;
+
   }
 
   if (pin !== member.pin) {
-    $("error").textContent = "Incorrect PIN. Please try again.";
+
+    $("error").textContent =
+      "Incorrect PIN. Please try again.";
+
     return;
+
   }
 
   currentUser = name;
+
   $("pin").value = "";
 
   $("personalWelcome").textContent =
-    "Welcome, " + name.split(",").pop().trim() + "! 🎅";
+    "Welcome, " +
+    name.split(",").pop().trim() +
+    "! 🎅";
 
   $("gift").classList.remove("opening");
   $("gift").disabled = false;
 
   showScreen("giftScreen");
+
 });
 
+/* Gift reveal */
+
 $("gift").addEventListener("click", () => {
+
   if (!currentUser || $("gift").disabled) return;
 
   $("gift").disabled = true;
   $("gift").classList.add("opening");
 
   setTimeout(() => {
-    const recipient = assignments[currentUser];
-    const details = deliveryDetails[recipient];
 
-    $("recipient").textContent = recipient;
-
-    $("deliveryAddress").textContent =
-      details ? details.address : "Not available";
-
-    $("contactNumber").textContent =
-      details ? details.phone : "Not available";
+    $("recipient").textContent =
+      assignments[currentUser];
 
     showScreen("resultScreen");
+
     celebrate();
+
   }, 1100);
+
 });
+
+/* Finish */
 
 $("finish").addEventListener("click", () => {
+
   currentUser = "";
+
   $("name").value = "";
   $("pin").value = "";
+
   $("recipient").textContent = "";
-  $("deliveryAddress").textContent = "";
-  $("contactNumber").textContent = "";
   $("error").textContent = "";
+
   showScreen("login");
+
 });
 
+/* Christmas countdown */
+
 function updateCountdown() {
-  const christmas = new Date("2026-12-25T00:00:00+05:30");
-  const difference = christmas - Date.now();
+
+  const christmas =
+    new Date("2026-12-25T00:00:00+05:30");
+
+  const difference =
+    christmas - Date.now();
 
   if (difference <= 0) {
+
     ["days", "hours", "minutes", "seconds"].forEach(id => {
       $(id).textContent = "00";
     });
 
     $("countdownMessage").textContent =
       "🎄 Merry Christmas, Elkjop BASIS Team! 🎅❤️";
+
     return;
+
   }
 
-  const days = Math.floor(difference / 86400000);
-  const hours = Math.floor((difference / 3600000) % 24);
-  const minutes = Math.floor((difference / 60000) % 60);
-  const seconds = Math.floor((difference / 1000) % 60);
+  const days =
+    Math.floor(difference / 86400000);
 
-  $("days").textContent = String(days).padStart(2, "0");
-  $("hours").textContent = String(hours).padStart(2, "0");
-  $("minutes").textContent = String(minutes).padStart(2, "0");
-  $("seconds").textContent = String(seconds).padStart(2, "0");
+  const hours =
+    Math.floor((difference / 3600000) % 24);
+
+  const minutes =
+    Math.floor((difference / 60000) % 60);
+
+  const seconds =
+    Math.floor((difference / 1000) % 60);
+
+  $("days").textContent =
+    String(days).padStart(2, "0");
+
+  $("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  $("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  $("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
 }
 
 updateCountdown();
+
 setInterval(updateCountdown, 1000);
 
+/* Snowfall */
+
 function snowfall() {
+
   for (let i = 0; i < 45; i++) {
+
     const snow = document.createElement("span");
 
     snow.className = "snow";
     snow.textContent = "❄";
 
-    snow.style.left = Math.random() * 100 + "%";
-    snow.style.fontSize = (8 + Math.random() * 15) + "px";
-    snow.style.opacity = 0.3 + Math.random() * 0.7;
+    snow.style.left =
+      Math.random() * 100 + "%";
+
+    snow.style.fontSize =
+      (8 + Math.random() * 15) + "px";
+
+    snow.style.opacity =
+      0.3 + Math.random() * 0.7;
+
     snow.style.animationDuration =
       (5 + Math.random() * 10) + "s";
+
     snow.style.animationDelay =
       (-Math.random() * 15) + "s";
 
     document.body.appendChild(snow);
+
   }
+
 }
 
+/* Celebration */
+
 function celebrate() {
-  const emojis = ["🎉", "✨", "🎄", "🎁", "⭐", "❤️"];
+
+  const emojis = [
+    "🎉",
+    "✨",
+    "🎄",
+    "🎁",
+    "⭐",
+    "❤️"
+  ];
 
   for (let i = 0; i < 30; i++) {
+
     const item = document.createElement("span");
 
     item.textContent =
       emojis[Math.floor(Math.random() * emojis.length)];
 
     item.style.position = "fixed";
-    item.style.left = Math.random() * 100 + "%";
+
+    item.style.left =
+      Math.random() * 100 + "%";
+
     item.style.top = "-30px";
+
     item.style.fontSize = "25px";
+
     item.style.zIndex = "10";
+
     item.style.pointerEvents = "none";
-    item.style.transition = "transform 3s, opacity 3s";
+
+    item.style.transition =
+      "transform 3s, opacity 3s";
 
     document.body.appendChild(item);
 
     requestAnimationFrame(() => {
+
       item.style.transform =
         `translateY(${window.innerHeight + 80}px) rotate(720deg)`;
+
       item.style.opacity = "0";
+
     });
 
     setTimeout(() => item.remove(), 3200);
+
   }
+
 }
 
 snowfall();
