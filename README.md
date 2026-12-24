@@ -15,7 +15,12 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
-  background: radial-gradient(circle at top, #21664d, #092e2a 55%, #071820);
+  background: radial-gradient(
+    circle at top,
+    #21664d,
+    #092e2a 55%,
+    #071820
+  );
   color: white;
   display: flex;
   align-items: center;
@@ -25,9 +30,9 @@ body {
 
 .card {
   width: 94%;
-  max-width: 520px;
+  max-width: 540px;
   margin: 35px auto;
-  padding: 30px 24px;
+  padding: 30px 22px;
   background: rgba(255,255,255,0.1);
   border: 1px solid rgba(255,255,255,0.25);
   border-radius: 26px;
@@ -65,11 +70,32 @@ p {
   line-height: 1.6;
 }
 
+/* Improved welcome section */
+
 .welcome {
+  width: 100%;
   background: rgba(255,255,255,0.08);
-  border-radius: 17px;
-  padding: 16px;
-  margin: 20px 0;
+  border-radius: 18px;
+  padding: 24px 18px;
+  margin: 22px 0;
+  text-align: center;
+}
+
+.welcome-title {
+  font-size: clamp(19px, 5vw, 25px);
+  line-height: 1.5;
+  font-weight: 700;
+  color: #ffdf83;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.welcome-title span {
+  display: block;
+}
+
+.welcome p {
+  margin: 12px 0;
 }
 
 .welcome strong {
@@ -78,21 +104,21 @@ p {
 
 .countdown {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
   margin: 20px 0;
 }
 
 .time-box {
   background: rgba(0,0,0,0.25);
-  padding: 13px 5px;
+  padding: 13px 4px;
   border-radius: 12px;
   border: 1px solid rgba(255,255,255,0.15);
 }
 
 .time-box span {
   display: block;
-  font-size: 25px;
+  font-size: clamp(19px, 5vw, 26px);
   color: #ffdf83;
   font-weight: bold;
 }
@@ -102,7 +128,8 @@ p {
   color: #d4e7db;
 }
 
-select, input {
+select,
+input {
   width: 100%;
   padding: 15px;
   margin: 10px 0;
@@ -119,7 +146,11 @@ button {
   margin-top: 15px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(120deg, #ed4352, #a5162d);
+  background: linear-gradient(
+    120deg,
+    #ed4352,
+    #a5162d
+  );
   color: white;
   font-size: 17px;
   font-weight: bold;
@@ -167,6 +198,25 @@ button:disabled {
   font-weight: bold;
   overflow-wrap: anywhere;
   margin: 20px 0;
+}
+
+.delivery {
+  background: rgba(0,0,0,0.25);
+  padding: 16px;
+  margin: 15px 0;
+  border-radius: 14px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.delivery h3 {
+  color: #ffdf83;
+  margin: 0 0 10px;
+}
+
+.delivery p {
+  margin: 8px 0;
+  white-space: pre-wrap;
 }
 
 .snow {
@@ -231,7 +281,11 @@ button:disabled {
   <h1>Secret Santa 2026</h1>
 
   <div class="welcome">
-    <h2>🎄 Welcome to the Secret Santa Elkjop BASIS Team! 🎄</h2>
+
+    <h2 class="welcome-title">
+      <span>🎄 Welcome to Secret Santa 🎄</span>
+      <span>Elkjop BASIS Team!</span>
+    </h2>
 
     <p>
       Wishing everyone a very
@@ -248,6 +302,7 @@ button:disabled {
       🎁 A little gift, a little mystery,
       and lots of Christmas magic!
     </p>
+
   </div>
 
   <h2>⏳ Countdown to Christmas</h2>
@@ -277,6 +332,7 @@ button:disabled {
   <p id="countdownMessage">🎅 Santa is on the way!</p>
 
   <section id="login">
+
     <h2>🎁 Let the Secret Santa Fun Begin!</h2>
 
     <p>Select your name and enter your PIN.</p>
@@ -289,8 +345,8 @@ button:disabled {
       id="pin"
       type="password"
       inputmode="numeric"
-      maxlength="6"
-      placeholder="Enter your 6-digit PIN"
+      maxlength="9"
+      placeholder="Enter your 9-digit PIN"
       autocomplete="off"
     >
 
@@ -299,9 +355,11 @@ button:disabled {
     </button>
 
     <p class="error" id="error" role="alert"></p>
+
   </section>
 
   <section id="giftScreen" class="hidden">
+
     <h2 id="personalWelcome"></h2>
 
     <p>
@@ -318,33 +376,46 @@ button:disabled {
     >🎁</button>
 
     <p>✨ Tap to reveal ✨</p>
+
   </section>
 
   <section id="resultScreen" class="hidden">
+
     <div class="result">
+
       <h2>🎉 Ho Ho Ho! 🎉</h2>
 
       <p>You are the Secret Santa for:</p>
 
       <div class="recipient" id="recipient"></div>
 
-      <p>🎁 Make their Christmas magical!</p>
+      <div class="delivery">
+
+        <h3>📍 Delivery Details</h3>
+
+        <p id="deliveryAddress"></p>
+
+        <h3>📞 Contact Number</h3>
+
+        <p id="contactNumber"></p>
+
+      </div>
+
+      <p>
+        🎁 Make their Christmas magical!
+      </p>
 
       <p>
         🤫 Keep it a secret!
-        <br>
         Your kindness is the real gift. ❤️
       </p>
 
-      <p>
-        📍 Please contact the organizer privately
-        for your recipient's delivery details.
-      </p>
     </div>
 
     <button type="button" id="finish">
       🔒 Finish & Hide My Result
     </button>
+
   </section>
 
   <p class="note">
@@ -362,27 +433,26 @@ button:disabled {
   SECRET SANTA 2026
 
   Public GitHub Pages version.
-  PINs and assignments are visible in page source.
-  No personal delivery details are included.
+  PINs and assignments are visible in source code.
 */
 
 const members = [
-  { name: "Gulhane, Shrikal", pin: "583921" },
-  { name: "Karmakar, Gobindo", pin: "746208" },
-  { name: "Gosala, Anitha", pin: "291835" },
-  { name: "Sudhir Khubalkar, Pooja", pin: "864172" },
-  { name: "Jaiswal, Neeraj", pin: "375906" },
-  { name: "Kummetha, Mohammad Rafi", pin: "928461" },
-  { name: "Nalluri, Aishwarya", pin: "617384" },
-  { name: "Thakur, Aditya", pin: "452819" },
-  { name: "Kumar, Vikas", pin: "839275" }
+  { name: "Gulhane, Shrikal", pin: "583921746" },
+  { name: "Karmakar, Gobindo", pin: "746208391" },
+  { name: "Gosala, Anitha", pin: "291835647" },
+  { name: "Sudhir Khubalkar, Pooja", pin: "864172593" },
+  { name: "Jaiswal, Neeraj", pin: "375906284" },
+  { name: "Kummetha, Mohammad Rafi", pin: "928461735" },
+  { name: "Nalluri, Aishwarya", pin: "617384952" },
+  { name: "Thakur, Aditya", pin: "452819673" },
+  { name: "Kumar, Vikas", pin: "839275416" }
 ];
 
 /*
-  FIXED ASSIGNMENTS
+  FIXED SECRET SANTA ASSIGNMENTS
 
   Shrikal buys for Rafi.
-  Everyone has one recipient.
+  Everyone receives one gift.
   Nobody buys for themselves.
 */
 
@@ -396,6 +466,62 @@ const assignments = {
   "Nalluri, Aishwarya": "Thakur, Aditya",
   "Thakur, Aditya": "Karmakar, Gobindo",
   "Kumar, Vikas": "Nalluri, Aishwarya"
+};
+
+/*
+  DELIVERY DETAILS
+
+  Replace the placeholders only if participants
+  have agreed to publish their personal information.
+
+  These values are publicly visible on GitHub Pages.
+*/
+
+const deliveryDetails = {
+  "Gulhane, Shrikal": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Karmakar, Gobindo": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Gosala, Anitha": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Sudhir Khubalkar, Pooja": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Jaiswal, Neeraj": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Kummetha, Mohammad Rafi": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Nalluri, Aishwarya": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Thakur, Aditya": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  },
+
+  "Kumar, Vikas": {
+    address: "ADD_ADDRESS_HERE",
+    phone: "ADD_CONTACT_HERE"
+  }
 };
 
 let currentUser = "";
@@ -472,7 +598,17 @@ $("gift").addEventListener("click", () => {
   $("gift").classList.add("opening");
 
   setTimeout(() => {
-    $("recipient").textContent = assignments[currentUser];
+    const recipient = assignments[currentUser];
+    const details = deliveryDetails[recipient];
+
+    $("recipient").textContent = recipient;
+
+    $("deliveryAddress").textContent =
+      details ? details.address : "Not available";
+
+    $("contactNumber").textContent =
+      details ? details.phone : "Not available";
+
     showScreen("resultScreen");
     celebrate();
   }, 1100);
@@ -483,6 +619,8 @@ $("finish").addEventListener("click", () => {
   $("name").value = "";
   $("pin").value = "";
   $("recipient").textContent = "";
+  $("deliveryAddress").textContent = "";
+  $("contactNumber").textContent = "";
   $("error").textContent = "";
   showScreen("login");
 });
